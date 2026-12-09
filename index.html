@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sonargaon BD &#x2014; Bengal&#x2019;s Old Capital</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Narayanganj &#xb7; Bangladesh &#xb7; Shitalakshya &#x2013; Meghna</p>
+        <h1>Sonargaon BD</h1>
+        <p class="tagline" data-i18n="tagline">Bengal&#x2019;s old capital &#x2014; Panam Nagar, river forts, sultanate mosques and the folk museum, 27 km from Dhaka</p>
+      </div>
+      <button id="langBtn" class="lang-btn" type="button">&#x9ac;&#x9be;&#x982;&#x9b2;&#x9be;</button>
+    </div>
+    <div class="stats" id="factGrid"></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="overview" type="button" data-i18n="tabOverview">Overview</button>
+  <button class="tab" data-tab="timeline" type="button" data-i18n="tabTimeline">Timeline</button>
+  <button class="tab" data-tab="places" type="button" data-i18n="tabPlaces">Places</button>
+  <button class="tab" data-tab="planner" type="button" data-i18n="tabPlanner">Trip Planner</button>
+  <button class="tab" data-tab="quiz" type="button" data-i18n="tabQuiz">Quiz</button>
+  <button class="tab" data-tab="glossary" type="button" data-i18n="tabGlossary">Glossary</button>
+  <button class="tab" data-tab="data" type="button" data-i18n="tabData">My Data</button>
+</nav>
+
+<main>
+  <section id="tab-overview" class="panel active">
+    <div class="age-card" id="ageCard"></div>
+    <h2 data-i18n="atGlanceH">Sonargaon at a glance</h2>
+    <p id="atGlanceText"></p>
+    <h2 data-i18n="factCardsH">Six numbers to remember</h2>
+    <div class="cards" id="factCards"></div>
+  </section>
+
+  <section id="tab-timeline" class="panel">
+    <h2 data-i18n="timelineH">Seven centuries in sixteen moments</h2>
+    <p class="muted" id="timelineNote"></p>
+    <div class="filters" id="eraFilters"></div>
+    <ol class="timeline" id="timelineList"></ol>
+    <p class="empty" id="timelineEmpty" hidden data-i18n="noMatch">No match &#x2014; try another word.</p>
+  </section>
+
+  <section id="tab-places" class="panel">
+    <div id="placesList">
+      <h2 data-i18n="placesH">Ten places to see</h2>
+      <input id="placeSearch" type="search" data-i18n-ph="placesSearchPh" placeholder="Search places&#x2026;" aria-label="Search places">
+      <div class="filters" id="catFilters"></div>
+      <div class="cards" id="placeGrid"></div>
+      <p class="empty" id="placeEmpty" hidden data-i18n="noMatch">No match &#x2014; try another word.</p>
+    </div>
+    <div id="placeDetail" hidden></div>
+  </section>
+
+  <section id="tab-planner" class="panel">
+    <h2 data-i18n="reachH">How to reach Sonargaon</h2>
+    <ol class="steps" id="reachSteps"></ol>
+    <p class="muted" data-i18n="reachNote">No fares are shown here &#x2014; they change. Ask locally for current fares.</p>
+    <h2 data-i18n="bestTimeH">Best time to go</h2>
+    <p id="bestTimeText"></p>
+    <h2 data-i18n="itineraryH">A one-day plan &#x2014; six stops in order</h2>
+    <p class="muted"><span id="itineraryCount">0/6</span> <span data-i18n="itineraryProgress">stops done</span></p>
+    <ol class="steps" id="itineraryList"></ol>
+    <h2 data-i18n="tipsH">Five practical tips</h2>
+    <ul class="checklist" id="tipsList"></ul>
+  </section>
+
+  <section id="tab-quiz" class="panel">
+    <h2 data-i18n="quizH">Quiz &#x2014; how well do you know Sonargaon?</h2>
+    <p class="muted"><span data-i18n="quizBestLabel">Best score</span>: <strong id="quizBest">0/10</strong></p>
+    <div id="quizBox">
+      <button id="quizStart" type="button" data-i18n="quizStart">Start quiz</button>
+    </div>
+  </section>
+
+  <section id="tab-glossary" class="panel">
+    <h2 data-i18n="glossaryH">Words of Sonargaon</h2>
+    <input id="glossarySearch" type="search" data-i18n-ph="glossarySearchPh" placeholder="Search words&#x2026;" aria-label="Search words">
+    <div class="cards" id="glossaryGrid"></div>
+    <p class="empty" id="glossaryEmpty" hidden data-i18n="noMatch">No match &#x2014; try another word.</p>
+  </section>
+
+  <section id="tab-data" class="panel">
+    <h2 data-i18n="dataH">My data</h2>
+    <p class="muted" data-i18n="dataNote">Everything is stored only in this browser (localStorage). Nothing leaves your device.</p>
+    <h3 data-i18n="favH">Saved favourites</h3>
+    <ul class="checklist" id="favList"></ul>
+    <p class="empty" id="favEmpty" data-i18n="favEmpty">No favourites yet &#x2014; tap the star on a place to save it here.</p>
+    <h3 data-i18n="notesH">My place notes</h3>
+    <ul class="checklist" id="notesList"></ul>
+    <p class="empty" id="notesEmpty" data-i18n="notesEmpty">No notes yet &#x2014; open a place and write one.</p>
+    <h3 data-i18n="ticksH">Trip progress</h3>
+    <ul class="checklist" id="ticksList"></ul>
+    <p class="empty" id="ticksEmpty" data-i18n="ticksEmpty">No itinerary stops ticked yet.</p>
+    <h3 data-i18n="exportH">Export / import / erase</h3>
+    <div class="data-actions">
+      <button id="exportBtn" type="button" data-i18n="exportBtn">Export my data (JSON)</button>
+      <button id="importBtn" type="button" data-i18n="importBtn">Import data</button>
+      <button id="eraseBtn" type="button" class="danger" data-i18n="eraseBtn">Erase everything</button>
+    </div>
+    <textarea id="importBox" rows="4" data-i18n-ph="importPh" placeholder="Paste exported JSON here, then tap Import data."></textarea>
+    <p class="error" id="importErr" hidden></p>
+    <p class="ok" id="importOk" hidden></p>
+    <pre id="exportBox" hidden></pre>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footerSources">Sources: see README for the full list &#x2014; sultanate and Baro-Bhuiyan dates, Ibn Battuta 1346, Panam Nagar and the museum, Goaldi Mosque 1519, Sonakanda Fort 1660&#x2013;1663, and the 1862 Narayanganj port.</p>
+  <p data-i18n="footerDisclaimer">A guide, not an official notice. Fares, opening days and local arrangements change &#x2014; confirm them locally before you travel.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
